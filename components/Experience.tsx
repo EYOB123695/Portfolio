@@ -4,12 +4,24 @@ import { useState } from "react";
 
 interface Job {
   company: string;
+  url?: string;
   title: string;
   range: string;
   bullets: string[];
 }
 
 const jobs: Job[] = [
+  {
+    company: "First Consult Africa",
+    url: "https://fcafrica.com/",
+    title: "Software Engineer",
+    range: "Sep 2026 – Present | Addis Ababa, Ethiopia",
+    bullets: [
+      'Delivered 10+ features for the <a class="inline-link" href="https://www.eris.efda.gov.et/" target="_blank" rel="noopener noreferrer">Ethiopian Food and Drug Authority (EFDA)</a> regulatory portal, a system holding <strong>21,000+</strong> agreements, using ASP.NET Core (C#), PostgreSQL and Angular.',
+      "Wrote 5 idempotent PostgreSQL migration scripts, including a 7-column unique constraint and 7 new view columns, safe to re-run across environments.",
+      "Designed Void and Delete workflow transitions with the team lead, adding role-based access, a full audit trail and 3 validation checks.",
+    ],
+  },
   {
     company: "A2SV",
     title: "Software Engineer",
@@ -88,7 +100,21 @@ export default function Experience() {
           >
             <h3 className="job-title">
               {jobs[activeTab].title}{" "}
-              <span className="company">@ {jobs[activeTab].company}</span>
+              <span className="company">
+                @{" "}
+                {jobs[activeTab].url ? (
+                  <a
+                    href={jobs[activeTab].url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-link"
+                  >
+                    {jobs[activeTab].company}
+                  </a>
+                ) : (
+                  jobs[activeTab].company
+                )}
+              </span>
             </h3>
             <p className="job-range">{jobs[activeTab].range}</p>
             <ul className="fancy-list">

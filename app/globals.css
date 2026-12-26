@@ -898,6 +898,14 @@ main {
 .fancy-list strong {
   color: var(--lightest-slate);
 }
+.inline-link {
+  color: var(--green);
+}
+.inline-link:hover,
+.inline-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* ==========================================================================
    Projects
